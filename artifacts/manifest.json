@@ -1,0 +1,191 @@
+{
+  "generated_at": "2026-11-27T13:33:04+00:00",
+  "file_count": 35,
+  "total_bytes": 15916025,
+  "metadata": {
+    "project": "network-intrusion-pipeline",
+    "version": "0.1.0",
+    "model": "random_forest",
+    "test_roc_auc": 0.9042,
+    "test_pr_auc": 0.9068,
+    "test_macro_f1": 0.747,
+    "rows": 148517
+  },
+  "files": [
+    {
+      "path": "artifacts/attack_type_model.joblib",
+      "bytes": 1482394,
+      "sha256": "c3cb6a8c4fb188a4396ed4e6215c6f449da663a968673ddd8695871162cf07c6"
+    },
+    {
+      "path": "artifacts/calibration.csv",
+      "bytes": 124,
+      "sha256": "d920710093e942b8c07039adaa77834037098b6585d910ebb0c858daa542d453"
+    },
+    {
+      "path": "artifacts/category_metrics.csv",
+      "bytes": 161,
+      "sha256": "1c4d523d24b5605b9cb2ffe266c812b60463f253a2801990e124c069b3976624"
+    },
+    {
+      "path": "artifacts/dashboard/feed.json",
+      "bytes": 7233,
+      "sha256": "55c5bed95cdcbe3dbb2296a10336001696fab623b0a562c5e1eb1e018973b5ef"
+    },
+    {
+      "path": "artifacts/dashboard/input_template.json",
+      "bytes": 1073,
+      "sha256": "2a6ca9c81b7906ed917b60e1b58f7f746757f42f23706d932a1e8395f9e1e600"
+    },
+    {
+      "path": "artifacts/feature_groups.csv",
+      "bytes": 306,
+      "sha256": "dfb1625d386f02997d24e2cd06875491410e706f9ddeab03ac87939c16842df1"
+    },
+    {
+      "path": "artifacts/feature_importance.csv",
+      "bytes": 1700,
+      "sha256": "47ba837cb33ae6073c67b2170879abdab2acaef9ff77a3b14326822b768ac7f1"
+    },
+    {
+      "path": "artifacts/figures/01_class_balance.png",
+      "bytes": 23218,
+      "sha256": "9a910d1a8dc07d97beb05dc738fa56d92049ac1c100b3514812e4733b5f1c8dd"
+    },
+    {
+      "path": "artifacts/figures/02_category_distribution.png",
+      "bytes": 30119,
+      "sha256": "e7f8f7559bf3892687d906746ef7b55ca65a3af4d9feec395f0841533691599c"
+    },
+    {
+      "path": "artifacts/figures/03_protocol_by_class.png",
+      "bytes": 23010,
+      "sha256": "e97916630b2c7b1afcf8f34ad759e7909471a195488adec183ca5e736ae9e4e1"
+    },
+    {
+      "path": "artifacts/figures/04_traffic_distribution.png",
+      "bytes": 26773,
+      "sha256": "74eb3c8e7d943661746b446164e6fcef37fdcfd8c0e5756af62ae494200aa243"
+    },
+    {
+      "path": "artifacts/figures/05_correlation_heatmap.png",
+      "bytes": 90200,
+      "sha256": "95da02dafee6baee2db5daf06c3181f1f2a3aa95de3bc0b02df5dc235fdb9c74"
+    },
+    {
+      "path": "artifacts/figures/06_model_comparison.png",
+      "bytes": 39225,
+      "sha256": "d018777995fc0728feda1f031a580a093d75a71ce1c8b7b6b478ea272f16bd5d"
+    },
+    {
+      "path": "artifacts/figures/07_roc_pr.png",
+      "bytes": 62917,
+      "sha256": "f26114dae2ad2f098af4a757c641f3d3ee545c2c1c9a25bafdfbc70761643bfd"
+    },
+    {
+      "path": "artifacts/figures/08_calibration.png",
+      "bytes": 43362,
+      "sha256": "c7e746660a4881773d5c5262638f7699f689ee4d655ad0341b3b2c62decd774a"
+    },
+    {
+      "path": "artifacts/figures/09_confusion_matrix.png",
+      "bytes": 29329,
+      "sha256": "4bcdb7eacc211fed64879096b7f00ca207c7142c9f8733466a609a9819b34000"
+    },
+    {
+      "path": "artifacts/figures/10_policy_curve.png",
+      "bytes": 43774,
+      "sha256": "ceb9e63a1351240f346dac1a12001d27b7171acba228a8b89d7bf93f1a82b27a"
+    },
+    {
+      "path": "artifacts/figures/11_attack_type_confusion.png",
+      "bytes": 44739,
+      "sha256": "e69ebdcf881dc131ea58b48fdae667056d6eaca67e7cb102b7328e8d6416d7bb"
+    },
+    {
+      "path": "artifacts/figures/12_per_class_metrics.png",
+      "bytes": 24063,
+      "sha256": "fcbff25a20f8d238bf19aa58775b997111fd0e8f2df67e11bbd509c3b7617aad"
+    },
+    {
+      "path": "artifacts/figures/13_feature_importance.png",
+      "bytes": 56893,
+      "sha256": "0b605e169d4fb979189034572f815a3121974c48fd232a08b5aed3305ff87983"
+    },
+    {
+      "path": "artifacts/figures/14_risk_tiers.png",
+      "bytes": 32482,
+      "sha256": "d21828195467afcd867091fa988794dad07f1fcd0c9e9896229bea19084e4ead"
+    },
+    {
+      "path": "artifacts/figures/15_operational_slices.png",
+      "bytes": 23469,
+      "sha256": "649fdcae471bd1314f2f25137d0a02baca207979b7633dccda5fe74e500af737"
+    },
+    {
+      "path": "artifacts/metrics.json",
+      "bytes": 8006,
+      "sha256": "ed2c5ae24793f28d75786627ec7269ba2c7c24cbe4693b053ef7ec95386c6f6f"
+    },
+    {
+      "path": "artifacts/model_comparison.csv",
+      "bytes": 639,
+      "sha256": "25e2c1c8bf84e5bd972b3d371b47fb6c06ecd42628d08da1a29a82d9efd2fac1"
+    },
+    {
+      "path": "artifacts/network_model.joblib",
+      "bytes": 12240931,
+      "sha256": "d4681c2a89ea3b4eccea577b121246ddadf2221de79d0db1f02bb3885c454447"
+    },
+    {
+      "path": "artifacts/novel_attacks.csv",
+      "bytes": 130,
+      "sha256": "aaddf4494300c7da877887125eb8da94412dc322e49cc8448d49b16765e6004a"
+    },
+    {
+      "path": "artifacts/operational_slices.csv",
+      "bytes": 671,
+      "sha256": "f4d92754351194f02e66ab8e2976747c72863ff4e407dea84ab8fce832dcb869"
+    },
+    {
+      "path": "artifacts/policy_curve.csv",
+      "bytes": 10664,
+      "sha256": "2806391faa9d3fc3eebd9eb3d42f9d807d9f04f15771202c7d81e4e2b6f3b000"
+    },
+    {
+      "path": "artifacts/risk_tiers.csv",
+      "bytes": 133,
+      "sha256": "31a0e989e0f332eb2158382954d9d5d23f3dff7fedf54dd1728bd982e7391810"
+    },
+    {
+      "path": "artifacts/test_scores.csv",
+      "bytes": 1545492,
+      "sha256": "038955c1a9b3d6b874813a9dbbc639f8bff619208d6553789cc11be2944dc576"
+    },
+    {
+      "path": "docs/index.html",
+      "bytes": 7816,
+      "sha256": "53378efb8ce0cf3351b97f5bbe5dcafccf412b25a0f13d516577a77a3dc1c0ae"
+    },
+    {
+      "path": "docs/MODEL_CARD.md",
+      "bytes": 2215,
+      "sha256": "8229e0ef66e723e5ae2e9aa938715da7e2f216d5507b6ae201dbb0d4b3517ec0"
+    },
+    {
+      "path": "docs/RESULTS.md",
+      "bytes": 2803,
+      "sha256": "689ca4110e54a0edc9e6db1818d202f47e5ff909f7597d462f5cb0c1756fa648"
+    },
+    {
+      "path": "reports/MODEL_CARD.md",
+      "bytes": 2215,
+      "sha256": "8229e0ef66e723e5ae2e9aa938715da7e2f216d5507b6ae201dbb0d4b3517ec0"
+    },
+    {
+      "path": "reports/REPORT.md",
+      "bytes": 7746,
+      "sha256": "499044bdd7f187d91f9ad5dbf9a72346382b8516ecc105bf02a416f1b3bd16ec"
+    }
+  ]
+}
