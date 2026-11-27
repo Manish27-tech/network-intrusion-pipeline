@@ -1,0 +1,351 @@
+{
+  "project": "network-intrusion-pipeline",
+  "version": "0.1.0",
+  "dataset": "NSL-KDD",
+  "summary": {
+    "rows": 148517,
+    "attacks": 71463,
+    "normal": 77054,
+    "attack_rate": 0.4812,
+    "features": 41,
+    "missing_values": 0,
+    "categories": {
+      "Normal": 77054,
+      "DoS": 53387,
+      "Probe": 14077,
+      "R2L": 3880,
+      "U2R": 119
+    },
+    "protocols": {
+      "tcp": 121569,
+      "udp": 17614,
+      "icmp": 9334
+    },
+    "novel_attacks": 3750,
+    "mean_connection_count": 83.34
+  },
+  "splits": {
+    "train_rows": 107077,
+    "train_attacks": 49836,
+    "train_rate": 0.4654,
+    "val_rows": 18896,
+    "val_attacks": 8794,
+    "val_rate": 0.4654,
+    "test_rows": 22544,
+    "test_attacks": 12833,
+    "test_rate": 0.5692
+  },
+  "model": "random_forest",
+  "comparison": [
+    {
+      "model": "random_forest",
+      "pr_auc_mean": 0.999945193678576,
+      "pr_auc_std": 1.543033609234211e-05,
+      "roc_auc_mean": 0.9999489961627562,
+      "roc_auc_std": 1.6535396115536134e-05,
+      "f1_mean": 0.9973830846041659,
+      "balanced_accuracy_mean": 0.9974832207928319
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "pr_auc_mean": 0.9999227914481278,
+      "pr_auc_std": 2.4633004264405648e-05,
+      "roc_auc_mean": 0.9999286589912462,
+      "roc_auc_std": 2.354661112412742e-05,
+      "f1_mean": 0.9977426326078519,
+      "balanced_accuracy_mean": 0.997845949988331
+    },
+    {
+      "model": "extra_trees",
+      "pr_auc_mean": 0.9998879373574353,
+      "pr_auc_std": 1.7232004397412654e-05,
+      "roc_auc_mean": 0.9998848896898339,
+      "roc_auc_std": 3.1393232819588345e-05,
+      "f1_mean": 0.9970236664120856,
+      "balanced_accuracy_mean": 0.9971297353565064
+    },
+    {
+      "model": "logistic_regression",
+      "pr_auc_mean": 0.9958059132938262,
+      "pr_auc_std": 0.0009279469164283628,
+      "roc_auc_mean": 0.996147805285223,
+      "roc_auc_std": 0.0003385762438527998,
+      "f1_mean": 0.9696675477067629,
+      "balanced_accuracy_mean": 0.971452567318233
+    }
+  ],
+  "policy": {
+    "threshold": 0.01,
+    "cost_per_1000": 2.33,
+    "recall": 1.0,
+    "precision": 0.9950214980764879,
+    "flagged_rate": 0.4677180355630821,
+    "missed_attacks": 0,
+    "false_alarms": 44,
+    "fn_cost": 10.0,
+    "fp_cost": 1.0,
+    "recall_floor": 0.999,
+    "cost_multiplier": 2.0
+  },
+  "test_optimal": {
+    "threshold": 0.01,
+    "cost_per_1000": 896.38,
+    "recall": 0.8457102781890439,
+    "precision": 0.9637687594352189,
+    "flagged_rate": 0.4995120652945351,
+    "missed_attacks": 1980,
+    "false_alarms": 408,
+    "fn_cost": 10.0,
+    "fp_cost": 1.0,
+    "recall_floor": 0.999,
+    "cost_multiplier": 2.0
+  },
+  "test_metrics": {
+    "threshold": 0.01,
+    "rows": 22544,
+    "accuracy": 0.8941,
+    "precision": 0.9638,
+    "recall": 0.8457,
+    "f1": 0.9009,
+    "balanced_accuracy": 0.9018,
+    "roc_auc": 0.9042,
+    "pr_auc": 0.9068,
+    "brier": 0.1719,
+    "log_loss": 1.6162,
+    "confusion_matrix": {
+      "tn": 9303,
+      "fp": 408,
+      "fn": 1980,
+      "tp": 10853
+    },
+    "flagged_rate": 0.4995,
+    "missed_attacks": 1980,
+    "false_alarms": 408,
+    "cost": 20208.0,
+    "model": "random_forest",
+    "calibration": "isotonic"
+  },
+  "feature_groups": [
+    {
+      "group": "categorical",
+      "features": 3,
+      "importance_mean": 0.01448,
+      "importance_std": 0.00135,
+      "top_feature": "service"
+    },
+    {
+      "group": "connection",
+      "features": 16,
+      "importance_mean": 0.00898,
+      "importance_std": 0.00101,
+      "top_feature": "logged_in"
+    },
+    {
+      "group": "host",
+      "features": 10,
+      "importance_mean": 0.00312,
+      "importance_std": 0.00336,
+      "top_feature": "dst_host_same_src_port_rate"
+    },
+    {
+      "group": "rate",
+      "features": 9,
+      "importance_mean": 0.00192,
+      "importance_std": 0.00242,
+      "top_feature": "srv_count"
+    },
+    {
+      "group": "volume",
+      "features": 3,
+      "importance_mean": -0.00164,
+      "importance_std": 0.00147,
+      "top_feature": "dst_bytes"
+    },
+    {
+      "group": "derived",
+      "features": 14,
+      "importance_mean": -0.02953,
+      "importance_std": 0.00675,
+      "top_feature": "log_dst_bytes"
+    }
+  ],
+  "risk_tiers": [
+    {
+      "tier": "Low",
+      "connections": 12846,
+      "attacks": 3449,
+      "attack_rate": 0.2685
+    },
+    {
+      "tier": "Moderate",
+      "connections": 176,
+      "attacks": 171,
+      "attack_rate": 0.9716
+    },
+    {
+      "tier": "High",
+      "connections": 905,
+      "attacks": 863,
+      "attack_rate": 0.9536
+    },
+    {
+      "tier": "Critical",
+      "connections": 8617,
+      "attacks": 8350,
+      "attack_rate": 0.969
+    }
+  ],
+  "top_features": [
+    {
+      "feature": "service",
+      "importance_mean": 0.00828,
+      "importance_std": 0.00109
+    },
+    {
+      "feature": "protocol_type",
+      "importance_mean": 0.00647,
+      "importance_std": 0.00013
+    },
+    {
+      "feature": "log_dst_bytes",
+      "importance_mean": 0.00584,
+      "importance_std": 0.00053
+    },
+    {
+      "feature": "dst_bytes",
+      "importance_mean": 0.00578,
+      "importance_std": 0.00042
+    },
+    {
+      "feature": "logged_in",
+      "importance_mean": 0.00387,
+      "importance_std": 0.00026
+    },
+    {
+      "feature": "dst_host_same_src_port_rate",
+      "importance_mean": 0.00304,
+      "importance_std": 0.00019
+    },
+    {
+      "feature": "dst_host_srv_diff_host_rate",
+      "importance_mean": 0.00295,
+      "importance_std": 0.00036
+    },
+    {
+      "feature": "srv_count",
+      "importance_mean": 0.00268,
+      "importance_std": 0.0004
+    },
+    {
+      "feature": "is_guest_login",
+      "importance_mean": 0.00248,
+      "importance_std": 0.00017
+    },
+    {
+      "feature": "dst_host_srv_rerror_rate",
+      "importance_mean": 0.0021,
+      "importance_std": 0.00052
+    },
+    {
+      "feature": "hot",
+      "importance_mean": 0.00206,
+      "importance_std": 0.00036
+    },
+    {
+      "feature": "srv_diff_host_rate",
+      "importance_mean": 0.00173,
+      "importance_std": 0.0002
+    }
+  ],
+  "category_metrics": {
+    "accuracy": 0.8285,
+    "balanced_accuracy": 0.7538,
+    "macro_f1": 0.747,
+    "weighted_f1": 0.8393,
+    "per_class": [
+      {
+        "category": "DoS",
+        "precision": 0.9738,
+        "recall": 0.8664,
+        "f1": 0.9169,
+        "support": 7460
+      },
+      {
+        "category": "Probe",
+        "precision": 0.539,
+        "recall": 0.9314,
+        "f1": 0.6828,
+        "support": 2421
+      },
+      {
+        "category": "R2L",
+        "precision": 0.9596,
+        "recall": 0.6503,
+        "f1": 0.7752,
+        "support": 2885
+      },
+      {
+        "category": "U2R",
+        "precision": 0.6667,
+        "recall": 0.5672,
+        "f1": 0.6129,
+        "support": 67
+      }
+    ],
+    "confusion_matrix": [
+      [
+        6463,
+        943,
+        54,
+        0
+      ],
+      [
+        166,
+        2255,
+        0,
+        0
+      ],
+      [
+        8,
+        982,
+        1876,
+        19
+      ],
+      [
+        0,
+        4,
+        25,
+        38
+      ]
+    ],
+    "labels": [
+      "DoS",
+      "Probe",
+      "R2L",
+      "U2R"
+    ]
+  },
+  "novel_attacks": [
+    {
+      "group": "Known",
+      "connections": 9083,
+      "attacks": 9083,
+      "recall": 0.8526,
+      "mean_score": 0.7794
+    },
+    {
+      "group": "Normal",
+      "connections": 9711,
+      "attacks": 0,
+      "recall": null,
+      "mean_score": 0.0303
+    },
+    {
+      "group": "Novel",
+      "connections": 3750,
+      "attacks": 3750,
+      "recall": 0.8291,
+      "mean_score": 0.4714
+    }
+  ]
+}
