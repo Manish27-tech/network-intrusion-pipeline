@@ -1,0 +1,7 @@
+group,features,importance_mean,importance_std,top_feature
+categorical,3,0.01448,0.00135,service
+connection,16,0.00898,0.00101,logged_in
+host,10,0.00312,0.00336,dst_host_same_src_port_rate
+rate,9,0.00192,0.00242,srv_count
+volume,3,-0.00164,0.00147,dst_bytes
+derived,14,-0.02953,0.00675,log_dst_bytes

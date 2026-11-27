@@ -1,0 +1,5 @@
+tier,connections,attacks,attack_rate
+Low,12846,3449,0.2685
+Moderate,176,171,0.9716
+High,905,863,0.9536
+Critical,8617,8350,0.969
