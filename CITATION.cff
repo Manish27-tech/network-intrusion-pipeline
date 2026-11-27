@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this project, please cite the repository and the NSL-KDD dataset."
+title: "Network Intrusion Detection Pipeline"
+version: 0.1.0
+date-released: "2026-11-27"
+authors:
+  - family-names: "Pandey"
+    given-names: "Manish"
+repository-code: "https://github.com/Manish27-tech/network-intrusion-pipeline"
+license: MIT
+references:
+  - type: dataset
+    title: "NSL-KDD dataset"
+    authors:
+      - family-names: "Tavallaee"
+        given-names: "Mahbod"
+      - family-names: "Bagheri"
+        given-names: "Ebrahim"
+      - family-names: "Lu"
+        given-names: "Wei"
+      - family-names: "Ghorbani"
+        given-names: "Ali A."
+    year: 2009
