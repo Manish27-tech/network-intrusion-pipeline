@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network Intrusion Detection Pipeline - Results</title>
+<style>
+:root { color-scheme: light; --ink:#17212b; --muted:#5c6b7a; --accent:#1f6f8b; --bg:#f6f8fa; --card:#fff; --line:#dce3ea; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif; color:var(--ink); background:var(--bg); line-height:1.55; }
+header { background:linear-gradient(135deg,#123b4a,#1f6f8b); color:#fff; padding:56px 24px; }
+header .wrap, main { max-width:1080px; margin:0 auto; }
+h1 { margin:0 0 8px; font-size:2.2rem; }
+header p { margin:0; color:#d7eef5; max-width:820px; }
+.kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:14px; margin:-30px auto 30px; max-width:1080px; padding:0 24px; }
+.kpi { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; box-shadow:0 8px 24px rgba(20,40,60,.07); }
+.kpi b { display:block; font-size:1.55rem; color:var(--accent); }
+.kpi span { color:var(--muted); font-size:.86rem; }
+main { padding:0 24px 60px; }
+section { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:24px; margin:20px 0; }
+h2 { margin-top:0; font-size:1.35rem; }
+table { width:100%; border-collapse:collapse; font-size:.92rem; }
+th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); }
+th { color:var(--muted); font-weight:600; }
+img { width:100%; height:auto; border-radius:10px; border:1px solid var(--line); margin-top:12px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:16px; }
+a { color:var(--accent); }
+code { background:#eef3f7; padding:2px 6px; border-radius:5px; }
+footer { color:var(--muted); text-align:center; padding:30px 24px 50px; font-size:.86rem; }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Network Intrusion Detection Pipeline</h1>
+<p>Binary intrusion triage and attack-type classification on NSL-KDD, with calibrated probabilities, a 10:1 cost-sensitive threshold and novel-attack reporting.</p>
+</div></header>
+<div class="kpis">
+<div class="kpi"><b>0.904</b><span>ROC-AUC</span></div>
+<div class="kpi"><b>0.907</b><span>PR-AUC</span></div>
+<div class="kpi"><b>84.6%</b><span>Attack recall</span></div>
+<div class="kpi"><b>96.4%</b><span>Precision</span></div>
+<div class="kpi"><b>0.747</b><span>Attack-type macro F1</span></div>
+</div>
+<main>
+<section>
+<h2>What this project demonstrates</h2>
+<p>Forty-one connection features are enriched with volume, error-rate, host-ratio and privilege features. Four binary classifiers are compared, the winner is calibrated and a cost-sensitive threshold is selected on validation. A second model categorises detected attacks into DoS, Probe, R2L and U2R. The official test split contains novel attack types, which are reported separately.</p>
+<p><strong>Selected model:</strong> random forest - <strong>Threshold:</strong> 0.01 - <strong>Cost ratio:</strong> 10:1</p>
+</section>
+<section>
+<h2>Model comparison</h2>
+<table><thead><tr><th>Model</th><th>CV PR-AUC</th><th>CV ROC-AUC</th><th>CV F1</th></tr></thead><tbody><tr><td>random forest</td><td>0.9999</td><td>0.9999</td><td>0.9974</td></tr><tr><td>hist gradient boosting</td><td>0.9999</td><td>0.9999</td><td>0.9977</td></tr><tr><td>extra trees</td><td>0.9999</td><td>0.9999</td><td>0.9970</td></tr><tr><td>logistic regression</td><td>0.9958</td><td>0.9961</td><td>0.9697</td></tr></tbody></table>
+<img src="figures/06_model_comparison.png" alt="Model comparison">
+</section>
+<section>
+<h2>Binary evaluation</h2>
+<div class="grid">
+<div><img src="figures/07_roc_pr.png" alt="ROC and precision-recall curves"></div>
+<div><img src="figures/08_calibration.png" alt="Calibration curve"></div>
+</div>
+<img src="figures/09_confusion_matrix.png" alt="Confusion matrix">
+<img src="figures/10_policy_curve.png" alt="Policy curve">
+</section>
+<section>
+<h2>Attack-type performance</h2>
+<table><thead><tr><th>Category</th><th>Precision</th><th>Recall</th><th>F1</th><th>Support</th></tr></thead><tbody><tr><td>DoS</td><td>0.9738</td><td>0.8664</td><td>0.9169</td><td>7,460</td></tr><tr><td>Probe</td><td>0.5390</td><td>0.9314</td><td>0.6828</td><td>2,421</td></tr><tr><td>R2L</td><td>0.9596</td><td>0.6503</td><td>0.7752</td><td>2,885</td></tr><tr><td>U2R</td><td>0.6667</td><td>0.5672</td><td>0.6129</td><td>67</td></tr></tbody></table>
+<img src="figures/11_attack_type_confusion.png" alt="Attack-type confusion matrix">
+<img src="figures/12_per_class_metrics.png" alt="Per-class metrics">
+</section>
+<section>
+<h2>Risk tiers</h2>
+<table><thead><tr><th>Tier</th><th>Connections</th><th>Attacks</th><th>Observed attack rate</th></tr></thead><tbody><tr><td>Low</td><td>12,846</td><td>3,449</td><td>26.85%</td></tr><tr><td>Moderate</td><td>176</td><td>171</td><td>97.16%</td></tr><tr><td>High</td><td>905</td><td>863</td><td>95.36%</td></tr><tr><td>Critical</td><td>8,617</td><td>8,350</td><td>96.90%</td></tr></tbody></table>
+<img src="figures/14_risk_tiers.png" alt="Risk tiers">
+</section>
+<section>
+<h2>Novel attacks</h2>
+<table><thead><tr><th>Group</th><th>Connections</th><th>Attacks</th><th>Recall</th><th>Mean score</th></tr></thead><tbody><tr><td>Known</td><td>9,083</td><td>9,083</td><td>0.8526</td><td>0.7794</td></tr><tr><td>Normal</td><td>9,711</td><td>0</td><td></td><td>0.0303</td></tr><tr><td>Novel</td><td>3,750</td><td>3,750</td><td>0.8291</td><td>0.4714</td></tr></tbody></table>
+</section>
+<section>
+<h2>Feature groups</h2>
+<table><thead><tr><th>Group</th><th>Features</th><th>Importance</th><th>Top feature</th></tr></thead><tbody><tr><td>categorical</td><td>3</td><td>0.01448</td><td>service</td></tr><tr><td>connection</td><td>16</td><td>0.00898</td><td>logged_in</td></tr><tr><td>host</td><td>10</td><td>0.00312</td><td>dst_host_same_src_port_rate</td></tr><tr><td>rate</td><td>9</td><td>0.00192</td><td>srv_count</td></tr><tr><td>volume</td><td>3</td><td>-0.00164</td><td>dst_bytes</td></tr><tr><td>derived</td><td>14</td><td>-0.02953</td><td>log_dst_bytes</td></tr></tbody></table>
+<img src="figures/13_feature_importance.png" alt="Permutation importance">
+</section>
+<section>
+<h2>Top indicators</h2>
+<table><thead><tr><th>Feature</th><th>Mean drop in AP</th><th>Std</th></tr></thead><tbody><tr><td>service</td><td>0.00828</td><td>0.00109</td></tr><tr><td>protocol_type</td><td>0.00647</td><td>0.00013</td></tr><tr><td>log_dst_bytes</td><td>0.00584</td><td>0.00053</td></tr><tr><td>dst_bytes</td><td>0.00578</td><td>0.00042</td></tr><tr><td>logged_in</td><td>0.00387</td><td>0.00026</td></tr><tr><td>dst_host_same_src_port_rate</td><td>0.00304</td><td>0.00019</td></tr><tr><td>dst_host_srv_diff_host_rate</td><td>0.00295</td><td>0.00036</td></tr><tr><td>srv_count</td><td>0.00268</td><td>0.00040</td></tr><tr><td>is_guest_login</td><td>0.00248</td><td>0.00017</td></tr><tr><td>dst_host_srv_rerror_rate</td><td>0.00210</td><td>0.00052</td></tr><tr><td>hot</td><td>0.00206</td><td>0.00036</td></tr><tr><td>srv_diff_host_rate</td><td>0.00173</td><td>0.00020</td></tr></tbody></table>
+</section>
+<section>
+<h2>Reproduce</h2>
+<p><code>python scripts/fetch_data.py</code><br><code>python -m network_intrusion.pipeline</code><br><code>python -m network_intrusion.cli check</code><br><code>streamlit run dashboard/app.py</code></p>
+<p>Full write-up: <a href="RESULTS.md">RESULTS.md</a> - <a href="METHODOLOGY.md">METHODOLOGY.md</a> - <a href="MODEL_CARD.md">MODEL_CARD.md</a></p>
+</section>
+</main>
+<footer>Dataset: NSL-KDD. Code: MIT. Metrics come from the official test split; see the manifest for checksums.</footer>
+</body>
+</html>
