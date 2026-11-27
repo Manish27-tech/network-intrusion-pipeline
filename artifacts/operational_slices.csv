@@ -1,0 +1,12 @@
+slice,group,connections,attacks,flag_rate,recall,precision,mean_score
+protocol_type,icmp,1043,950,0.9511,0.9968,0.9546,0.9395
+protocol_type,tcp,18880,11038,0.5045,0.8469,0.9814,0.4047
+protocol_type,udp,2621,845,0.2839,0.6604,0.75,0.1985
+unseen_attack,Known,9083,9083,0.8526,0.8526,1.0,0.7794
+unseen_attack,Normal,9711,0,0.042,,0.0,0.0303
+unseen_attack,Novel,3750,3750,0.8291,0.8291,1.0,0.4714
+attack_category,DoS,7460,7460,0.9609,0.9609,1.0,0.8565
+attack_category,Normal,9711,0,0.042,,0.0,0.0303
+attack_category,Probe,2421,2421,0.9971,0.9971,1.0,0.8991
+attack_category,R2L,2885,2885,0.4239,0.4239,1.0,0.0916
+attack_category,U2R,67,67,0.7164,0.7164,1.0,0.2533

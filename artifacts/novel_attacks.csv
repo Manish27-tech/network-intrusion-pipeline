@@ -1,0 +1,4 @@
+group,connections,attacks,recall,mean_score
+Known,9083,9083,0.8526,0.7794
+Normal,9711,0,,0.0303
+Novel,3750,3750,0.8291,0.4714
